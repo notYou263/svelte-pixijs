@@ -1,8 +1,8 @@
 <script lang="ts">
-	import PixiApp from '$lib-site/PixiApps/Scenes/PixiApp.svelte';
-	import ScenesManager from '$lib-site/PixiComps/ScenesManager.svelte';
+	import PixiApp from '#lib-site/PixiApps/Scenes/PixiApp.svelte';
+	import ScenesManager from '#lib-site/PixiComps/ScenesManager.svelte';
 
-	import { SC_Components, SC_Draggable } from '$lib-site/PixiApps/Scenes/scenes/index.js';
+	import { SC_Components, SC_Draggable } from '#lib-site/PixiApps/Scenes/scenes/index.js';
 
 	import type { PageData } from './$types.js';
 
