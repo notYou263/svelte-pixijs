@@ -16,7 +16,7 @@
 			corners: PointLike[];
 		};
 
-	const { texture, vertices, corners, instance: _instance, ...restProps } = $props<Props>();
+	const { texture, vertices, corners, instance: _instance = $bindable(), ...restProps } = $props<Props>();
 
 	export const instance = (_instance ??
 		new PIXI.PerspectiveMesh({

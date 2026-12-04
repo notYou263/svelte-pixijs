@@ -1,8 +1,8 @@
 {
 	"name": "svelte-pixijs",
-	"version": "0.0.5",
+	"version": "0.0.6",
 	"description": "Create PixiJS v8 apps with Svelte 5",
-	"repository": "github:notYou263/svelte-pixijs", 	
+	"repository": "github:notYou263/svelte-pixijs",
 	"license": "MIT",
 	"scripts": {
 		"dev": "vite dev",
@@ -37,30 +37,30 @@
 	},
 	"devDependencies": {
 		"@pixi/devtools": "^2.0.1",
-		"@sveltejs/adapter-auto": "^3.0.0",
-		"@sveltejs/kit": "^2.0.0",
-		"@sveltejs/package": "^2.0.0",
-		"@sveltejs/vite-plugin-svelte": "^4.0.0",
+		"@sveltejs/adapter-auto": "^3.3.1",
+		"@sveltejs/kit": "^2.36.2",
+		"@sveltejs/package": "^2.5.0",
+		"@sveltejs/vite-plugin-svelte": "^4.0.4",
 		"@tailwindcss/aspect-ratio": "^0.4.2",
-		"@tailwindcss/typography": "^0.5.15",
-		"@types/eslint": "^9.6.0",
-		"autoprefixer": "^10.4.20",
-		"eslint": "^9.7.0",
-		"eslint-config-prettier": "^9.1.0",
-		"eslint-plugin-svelte": "^2.36.0",
-		"globals": "^15.0.0",
-		"prettier": "^3.3.2",
-		"prettier-plugin-svelte": "^3.2.6",
-		"prettier-plugin-tailwindcss": "^0.6.5",
-		"publint": "^0.2.0",
-		"svelte": "^5.0.0",
-		"svelte-check": "^4.0.0",
-		"tailwindcss": "^3.4.9",
-		"typescript": "^5.0.0",
-		"typescript-eslint": "^8.0.0",
-		"vite": "^5.0.11"
+		"@tailwindcss/typography": "^0.5.16",
+		"@types/eslint": "^9.6.1",
+		"autoprefixer": "^10.4.21",
+		"eslint": "^9.34.0",
+		"eslint-config-prettier": "^9.1.2",
+		"eslint-plugin-svelte": "^2.46.1",
+		"globals": "^15.15.0",
+		"prettier": "^3.6.2",
+		"prettier-plugin-svelte": "^3.4.0",
+		"prettier-plugin-tailwindcss": "^0.6.14",
+		"publint": "^0.2.12",
+		"svelte": "^5.38.3",
+		"svelte-check": "^4.3.1",
+		"tailwindcss": "^3.4.17",
+		"typescript": "^5.9.2",
+		"typescript-eslint": "^8.40.0",
+		"vite": "^5.4.19"
 	},
 	"dependencies": {
-		"pixi.js": "^8.5.2"
+		"pixi.js": "^8.12.0"
 	}
 }

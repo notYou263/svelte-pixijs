@@ -30,7 +30,7 @@
     shader,
     state,
     drawMode,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ...restProps
   } = $props<Props>()
 

@@ -43,7 +43,7 @@
     blendMode,
     pluginName,
     roundPixels,
-    instance: _instance,
+    instance: _instance = $bindable(),
     onComplete,
     onFrameChange,
     onLoop,

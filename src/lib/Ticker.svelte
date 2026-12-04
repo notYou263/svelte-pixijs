@@ -51,7 +51,7 @@
     minFPS,
     speed,
     priority,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ontick,
     children,
   } = $props<Props>()

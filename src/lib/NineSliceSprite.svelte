@@ -38,7 +38,7 @@
     drawMode,
     tint,
     geometry,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ...restProps
   } = $props<Props>()
 
@@ -54,7 +54,7 @@
   const { invalidate } = getRenderer()
 
   const { applyProps, applyProp } = createApplyProps<
-    PIXI.NineSlicePlane,
+    PIXI.NineSliceSprite,
     Props
   >(instance, {
     onApply() {

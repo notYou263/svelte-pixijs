@@ -50,7 +50,7 @@
     onprerender,
     onpostrender,
     oninvalidate,
-    instance: _instance,
+    instance: _instance = $bindable(),
   } = $props<Props>()
 
   export const instance =
@@ -108,7 +108,7 @@
     {@render view()}
   </div>
 {:else}
-  <div use:attachView />
+  <div use:attachView ></div>
 {/if}
 
 {@render children()}

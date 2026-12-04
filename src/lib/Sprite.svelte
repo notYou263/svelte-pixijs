@@ -26,7 +26,7 @@
     roundPixels,
     tint,
     texture,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ...restProps
   } = $props<Props>()
 
@@ -45,11 +45,12 @@
   $effect(() => applyProp('tint', tint))
   $effect(() => applyProp('texture', texture))
   $effect(() => {
-    const inv = () => invalidate()
+    const inv = () => {  invalidate() }
     if(texture)
-      texture.on('update', () => invalidate())
+      texture?.source?.on('update', inv)
     return () => {
-      texture.off('update', inv)
+      if(texture)
+       texture?.source?.off('update', inv)
     }
   })
 </script>

@@ -26,7 +26,7 @@
     roundPixels,
     text,
     style,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ...restProps
   } = $props<Props>()
 

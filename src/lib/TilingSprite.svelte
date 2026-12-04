@@ -47,7 +47,7 @@
     uvMatrix,
     uvRespectAnchor,
     width,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ...restProps
   } = $props<Props>()
 

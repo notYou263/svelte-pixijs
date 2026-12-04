@@ -32,7 +32,7 @@
     state,
     drawMode,
     textureScale = 0,
-    instance: _instance,
+    instance: _instance = $bindable(),
     ...restProps
   } = $props<Props>()
 
@@ -66,6 +66,7 @@
   $effect(() => applyProp('state', state))
   $effect(() => applyProp('drawMode', drawMode))
   $effect(() => applyProp('texture', texture))
+  $effect(() => applyProp('textureScale', textureScale))
   $effect(() => applyProp('points', points))
 
   $effect(() => {
