@@ -4,7 +4,7 @@
 	import PointList from './Nodes/PointList.svelte';
 	import Container from 'svelte-pixijs/Container.svelte';
 
-	let { x = 0, y = 0, ropeLength = 600 / 10, debug = false,  ... restProps} = $props(); // snake length 918
+	let { x = 0, y = 0, ropeLength = 600 / 10, debug = false, ...restProps } = $props(); // snake length 918
 
 	let points = $state(
 		Array.from({ length: 10 }).map((_, i) => ({
@@ -25,13 +25,11 @@
 	});
 </script>
 
-<Container {x} {y} >
-  <!--
+<Container {x} {y}>
+	<!--
    '/assets/snake.png' 
   -->
-	<MeshRope texture={PIXI.Texture.from( '/assets/laser/green_02.png')}  {points} {... restProps}/> 
+	<MeshRope texture={PIXI.Texture.from('/assets/laser/green_02.png')} {points} {...restProps} />
 
-	<PointList  bind:points renderable={debug}></PointList>
-  
+	<PointList bind:points renderable={debug}></PointList>
 </Container>
-

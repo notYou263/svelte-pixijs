@@ -1,5 +1,4 @@
 <script>
-
 </script>
 
 <h1>Welcome to your library project</h1>
@@ -7,10 +6,13 @@
 <p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
 
 <div class=" bg-neutral-950">
-    <div class=" container mx-auto px-4 py-6">
-       <!--  <div class="bg-blue-800  mx-auto  w-full max-w-[1280px] aspect-[16/9]">
+	<div class=" container mx-auto px-4 py-6">
+		<!--  <div class="bg-blue-800  mx-auto  w-full max-w-[1280px] aspect-[16/9]">
         </div>     -->
-        <iframe title="Basic Pixi.js Application" src="./apps/scenes" class=" mx-auto  w-full max-w-[1280px] aspect-[16/9]"></iframe>
-    </div>
+		<iframe
+			title="Basic Pixi.js Application"
+			src="./apps/scenes"
+			class=" mx-auto aspect-[16/9] w-full max-w-[1280px]"
+		></iframe>
+	</div>
 </div>
-  

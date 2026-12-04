@@ -1,5 +1,5 @@
 <script>
-	import { BROWSER } from 'esm-env'
+	import { BROWSER } from 'esm-env';
 	import * as PIXI from 'pixi.js';
 	import { initDevtools } from '@pixi/devtools';
 
@@ -31,36 +31,33 @@
 		}
 	});
 
-
 	function tick(ticker) {
 		//	console.log(ticker.deltaTime)
 	}
 
 	/* Keyboard Stuff */
-	let keyboardLayoutMap
+	let keyboardLayoutMap;
 
 	onMount(async () => {
 		if (navigator.keyboard) {
 			const keyboard = navigator.keyboard;
-			keyboardLayoutMap = await keyboard.getLayoutMap()
-		} 
-	})
+			keyboardLayoutMap = await keyboard.getLayoutMap();
+		}
+	});
 
-	function onkeydown(evt){
+	function onkeydown(evt) {
 		//evt.preventDefault()
-		if(keyboardLayoutMap){
+		if (keyboardLayoutMap) {
 			const key = keyboardLayoutMap.get(evt?.code) ?? evt?.code;
 			//console.log("PixiApp onkeydown", key, evt)
-		}	
+		}
 	}
-
 </script>
 
-<svelte:body onkeydown={onkeydown} />
+<svelte:body {onkeydown} />
 <!-- 
  bind:offsetWidth={width} bind:offsetHeight={height} 
 -->
-
 
 {#snippet viewFallback()}
 	<div bind:this={wrapper}></div>
@@ -73,7 +70,6 @@
 		backgroundColor={0x100d15}
 		view={view ?? viewFallback}
 		resizeTo={wrapper ?? window}
-	
 	>
 		<AssetsLoader {assets} bundleName="PixiAppAssetsBundle">
 			{@render scene?.()}

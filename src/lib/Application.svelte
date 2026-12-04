@@ -45,7 +45,7 @@
 		backgroundAlpha,
 		clearBeforeRender,
 		powerPreference,
-		preference ,
+		preference,
 		resizeTo,
 		eventMode,
 		eventFeatures,

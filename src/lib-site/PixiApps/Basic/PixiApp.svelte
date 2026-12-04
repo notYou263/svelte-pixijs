@@ -1,5 +1,5 @@
 <script>
-	import { BROWSER } from 'esm-env'
+	import { BROWSER } from 'esm-env';
 	import * as PIXI from 'pixi.js';
 	import { initDevtools } from '@pixi/devtools';
 
@@ -46,7 +46,7 @@
 	}
 
 	function tick(ticker) {
-	//	console.log(ticker.deltaTime)
+		//	console.log(ticker.deltaTime)
 	}
 </script>
 
@@ -59,9 +59,13 @@
 {/snippet}
 
 {#if BROWSER}
-	<Application bind:this={app} backgroundColor={0x151515} view={view ?? viewFallback} resizeTo={wrapper ?? window}>
+	<Application
+		bind:this={app}
+		backgroundColor={0x151515}
+		view={view ?? viewFallback}
+		resizeTo={wrapper ?? window}
+	>
 		<AssetsLoader {assets} bundleName="PixiAppAssetsBundle">
-			 
 			<Container x={160} y={240}>
 				<HTMLText
 					x={0}
@@ -71,11 +75,11 @@
 					style={{
 						align: 'center',
 						fill: 'gold',
-						padding: 4,
+						padding: 4
 						//letterSpacing: 12
 					}}
 				></HTMLText>
-			</Container> 
+			</Container>
 
 			<!-- 
 				<AnimatedSprite
@@ -112,10 +116,8 @@
 				scale={1}
 			/>
 
-			
 			<Snake x={540} y={380}></Snake>
 
-		
 			<Ball x={240} y={380} size={50} color={0x44d2b2}></Ball>
 			<Ball x={140} y={500} size={30} color={0xffb212}></Ball>
 			<Mesh></Mesh>
@@ -128,18 +130,18 @@
 			</Container>
 
 			<AnimatedSprite
-			x={480}
-			y={520}
-			textures={[
-			  PIXI.Texture.from('adventurer-idle-00.png'),
-			  PIXI.Texture.from('adventurer-idle-01.png'),
-			  PIXI.Texture.from('adventurer-idle-02.png'),
-			]}
-			playing
-			animationSpeed={0.1}
-			anchor={0.5}
-			scale={2}
-		  />
+				x={480}
+				y={520}
+				textures={[
+					PIXI.Texture.from('adventurer-idle-00.png'),
+					PIXI.Texture.from('adventurer-idle-01.png'),
+					PIXI.Texture.from('adventurer-idle-02.png')
+				]}
+				playing
+				animationSpeed={0.1}
+				anchor={0.5}
+				scale={2}
+			/>
 			<Ticker ontick={tick} />
 		</AssetsLoader>
 	</Application>

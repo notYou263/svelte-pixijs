@@ -61,7 +61,7 @@ void main() {
 	const shader = new PIXI.Shader({
 		glProgram,
 		resources: {
-			uTexture: texture.source,
+			uTexture: texture.source
 		}
 	});
 

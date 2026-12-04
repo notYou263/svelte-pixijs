@@ -12,10 +12,9 @@
 		fillShape = false,
 		nodeSnippet = undefined,
 		children,
-		... restProps
+		...restProps
 	} = $props();
 
-	
 	onTick((ticker) => {});
 
 	const default_nodeColors = {
@@ -39,20 +38,16 @@
 
 		const start = points[0];
 		graphic.clear();
-		graphic.moveTo(start.x, start.y)
-		for(let i = 1; i < points.length; i++){
+		graphic.moveTo(start.x, start.y);
+		for (let i = 1; i < points.length; i++) {
 			// Draw lines between the points
-			graphic.lineTo(points[i].x, points[i].y)
+			graphic.lineTo(points[i].x, points[i].y);
 		}
-		if(closePath)
-		graphic.closePath()
+		if (closePath) graphic.closePath();
 
-		if(fillShape)
-			graphic.fill({ color: 0xffaa00, alpha: 0.3 });
+		if (fillShape) graphic.fill({ color: 0xffaa00, alpha: 0.3 });
 
-		if(drawLines)
-			graphic.stroke({ color: 0x00ff00, pixelLine: true });
-	
+		if (drawLines) graphic.stroke({ color: 0x00ff00, pixelLine: true });
 	}
 </script>
 
@@ -68,7 +63,7 @@
 	></Node>
 {/snippet}
 
-<Container {...restProps} >
+<Container {...restProps}>
 	{@render children?.()}
 	{#if drawLines || fillShape}
 		<Graphics draw={graphic_drawShape}></Graphics>

@@ -1,67 +1,66 @@
 <script lang="ts">
-  /**
-   * @restProps {Container}
-   */
-  import * as PIXI from 'pixi.js'
-  import { onMount } from 'svelte'
-  import Container from './Container.svelte'
-  import { getRenderer } from './Renderer.svelte'
+	/**
+	 * @restProps {Container}
+	 */
+	import * as PIXI from 'pixi.js';
+	import { onMount } from 'svelte';
+	import Container from './Container.svelte';
+	import { getRenderer } from './Renderer.svelte';
 
-  type T = $$Generic<PIXI.ParticleContainer>
-  type Props = Container<T>['$$prop_def'] & {
-    /**
-     * The maximum number of particles that can be rendered by the container.
-     * Affects size of allocated buffers.
-     */
-    maxSize?: number
-    /**
-     * The properties of children that should be uploaded to the gpu and applied.
-     *
-     * @type {PIXI.IParticleProperties}
-     */
-    properties?: PIXI.IParticleProperties
-    /**
-     * The properties of children that should be uploaded to the gpu and applied.
-     *
-     * @type {PIXI.Rectangle}
-     */
-     boundsArea?: PIXI.Rectangle
-    /**
-     * Number of particles per batch. If less than maxSize, it uses maxSize instead.
-     */
-    batchSize?: number
-    /**
-     * If true, container allocates more batches in case there are more than maxSize particles.
-     */
-    autoResize?: boolean
+	type T = $$Generic<PIXI.ParticleContainer>;
+	type Props = Container<T>['$$prop_def'] & {
+		/**
+		 * The maximum number of particles that can be rendered by the container.
+		 * Affects size of allocated buffers.
+		 */
+		maxSize?: number;
+		/**
+		 * The properties of children that should be uploaded to the gpu and applied.
+		 *
+		 * @type {PIXI.IParticleProperties}
+		 */
+		properties?: PIXI.IParticleProperties;
+		/**
+		 * The properties of children that should be uploaded to the gpu and applied.
+		 *
+		 * @type {PIXI.Rectangle}
+		 */
+		boundsArea?: PIXI.Rectangle;
+		/**
+		 * Number of particles per batch. If less than maxSize, it uses maxSize instead.
+		 */
+		batchSize?: number;
+		/**
+		 * If true, container allocates more batches in case there are more than maxSize particles.
+		 */
+		autoResize?: boolean;
 
-    /**
-     * The PIXI.ParticleContainer instance. Can be set or bound to.
-     *
-     * @type {PIXI.ParticleContainer}
-     */
-    instance?: T
-  }
+		/**
+		 * The PIXI.ParticleContainer instance. Can be set or bound to.
+		 *
+		 * @type {PIXI.ParticleContainer}
+		 */
+		instance?: T;
+	};
 
-  const {
-    maxSize,
-    properties,
-    boundsArea,
-    batchSize,
-    autoResize,
-    children,
-    instance: _instance = $bindable(),
-    ...restProps
-  } = $props<Props>()
+	const {
+		maxSize,
+		properties,
+		boundsArea,
+		batchSize,
+		autoResize,
+		children,
+		instance: _instance = $bindable(),
+		...restProps
+	} = $props<Props>();
 
-  export const instance = (_instance ??
-    new PIXI.ParticleContainer({ boundsArea })) as T
+	export const instance = (_instance ?? new PIXI.ParticleContainer({ boundsArea })) as T;
 
-  const { invalidate } = getRenderer()
+	const { invalidate } = getRenderer();
 
-  onMount(() => {
-    invalidate()
-  })
+	onMount(() => {
+		invalidate();
+	});
 </script>
 
 <Container {...restProps} {instance} {children} />

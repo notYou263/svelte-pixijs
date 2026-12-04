@@ -14,7 +14,6 @@
 	});
 
 	onTick((ticker) => {
-
 		if (buffer) {
 			// Randomize the vertice positions a bit to create movement.
 			for (let i = 0; i < buffer.data.length; i++) {

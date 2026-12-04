@@ -1,8 +1,8 @@
 <script lang="ts">
-	import PixiApp from '#lib-site/PixiApps/Scenes/PixiApp.svelte';
-	import ScenesManager from '#lib-site/PixiComps/ScenesManager.svelte';
+	import PixiApp from '$lib-site/PixiApps/Scenes/PixiApp.svelte';
+	import ScenesManager from '$lib-site/PixiComps/ScenesManager.svelte';
 
-	import { SC_Components, SC_Draggable } from '#lib-site/PixiApps/Scenes/scenes/index.js';
+	import { SC_Components, SC_Draggable } from '$lib-site/PixiApps/Scenes/scenes/index.js';
 
 	import type { PageData } from './$types.js';
 
@@ -16,7 +16,7 @@
 		{ alias: 'tiling_sprite', src: '/assets/tiling-sprite.jpeg' },
 		'/assets/bg_mesh.jpg',
 		'/assets/bg_grass.jpg',
-		
+
 		'/assets/nine-slice-blue.png',
 		'/assets/tunelring.png',
 		'/assets/laser/blue_02.png',
@@ -25,19 +25,20 @@
 		'/assets/adventurer-spritesheet.json'
 	];
 
-	const scenes = [{
-			label: "Components Test 1",
+	const scenes = [
+		{
+			label: 'Components Test 1',
 			comp: SC_Components
 		},
 		{
-			label: "Draggable Nodes",
+			label: 'Draggable Nodes',
 			comp: SC_Draggable
 		}
-	]
-	
-	let SCM
-	let currentSceneIndex = $state(0)
-	$inspect(currentSceneIndex)
+	];
+
+	let SCM;
+	let currentSceneIndex = $state(0);
+	$inspect(currentSceneIndex);
 </script>
 
 <!-- Sidebar -->
@@ -46,17 +47,27 @@
 >
 	<h5>Scenes</h5>
 	<div class="grid content-stretch p-2">
-		<select bind:value={currentSceneIndex} class="text-neutral-900  p-1">
-			{#each scenes as scene,i }
-				<option value={i}>{scene.label}</option>				
+		<select bind:value={currentSceneIndex} class="p-1 text-neutral-900">
+			{#each scenes as scene, i}
+				<option value={i}>{scene.label}</option>
 			{/each}
 		</select>
 	</div>
-	<div class="grid columns-2 grid-flow-col justify-items-center content-stretch	 gap-2 p-2">
-		<button class="w-full bg-slate-600 px-2 py-1 outline-1 hover:outline hover:outline-gray-400" onclick={()=> { SCM?.prevScene() } }>
+	<div class="grid columns-2 grid-flow-col content-stretch justify-items-center gap-2 p-2">
+		<button
+			class="w-full bg-slate-600 px-2 py-1 outline-1 hover:outline hover:outline-gray-400"
+			onclick={() => {
+				SCM?.prevScene();
+			}}
+		>
 			prev
 		</button>
-		<button class="w-full bg-slate-600 px-2 py-1 outline-1 hover:outline hover:outline-gray-400"  onclick={()=> { SCM?.nextScene() } }>
+		<button
+			class="w-full bg-slate-600 px-2 py-1 outline-1 hover:outline hover:outline-gray-400"
+			onclick={() => {
+				SCM?.nextScene();
+			}}
+		>
 			next
 		</button>
 	</div>
@@ -70,6 +81,7 @@
 	{/snippet}
 
 	{#snippet scene()}
-		<ScenesManager bind:this={SCM} scenes={scenes} bind:selectedSceneIndex={currentSceneIndex}></ScenesManager>
+		<ScenesManager bind:this={SCM} {scenes} bind:selectedSceneIndex={currentSceneIndex}
+		></ScenesManager>
 	{/snippet}
 </PixiApp>

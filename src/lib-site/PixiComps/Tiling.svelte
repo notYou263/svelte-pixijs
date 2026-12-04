@@ -12,18 +12,17 @@
 		//scale = { x: 2 + Math.sin(count), y: 2 + Math.cos(count) };
 		tilePosition = { x: tilePosition.x + 1, y: tilePosition.y + 1 };
 	});
-	
 </script>
 
 <TilingSprite
-  x={560}
-  y={400}
-  texture={PIXI.Texture.from('tiling_sprite')}
-  anchor={0.5}
-  width={300}
-  height={120}
-  tileScale={{x: 0.4, y: 0.2} }
-  tileRotation={3.2}
-  {tilePosition}
-  {scale}
+	x={560}
+	y={400}
+	texture={PIXI.Texture.from('tiling_sprite')}
+	anchor={0.5}
+	width={300}
+	height={120}
+	tileScale={{ x: 0.4, y: 0.2 }}
+	tileRotation={3.2}
+	{tilePosition}
+	{scale}
 />
