@@ -1,6 +1,6 @@
 {
 	"name": "svelte-pixijs",
-	"version": "0.0.7",
+	"version": "0.0.8",
 	"description": "Create PixiJS v8 apps with Svelte 5",
 	"repository": "github:notYou263/svelte-pixijs",
 	"license": "MIT",
@@ -61,7 +61,7 @@
 		"vite": "^8.4.1"
 	},
 	"dependencies": {
-		"pixi.js": "^8.12.0"
+		"pixi.js": "^8.24.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",

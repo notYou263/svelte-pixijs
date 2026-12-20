@@ -1,6 +1,6 @@
 import 'pixi.js';
 export { default as AnimatedSprite } from './AnimatedSprite.svelte';
-export { default as AssetsLoader } from './AssetsLoader.svelte';
+export { default as AssetsLoader } from './_AssetsLoader.svelte';
 export { default as Application, getApp } from './Application.svelte';
 export { default as BitmapText } from './BitmapText.svelte';
 export { default as Container, getContainer, getStage } from './Container.svelte';
