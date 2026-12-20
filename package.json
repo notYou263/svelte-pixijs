@@ -1,6 +1,6 @@
 {
 	"name": "svelte-pixijs",
-	"version": "0.0.8",
+	"version": "0.0.81",
 	"description": "Create PixiJS v8 apps with Svelte 5",
 	"repository": "github:notYou263/svelte-pixijs",
 	"license": "MIT",
